@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+
+<HBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="cl.duoc.arte.controller.ClientesController"
+      spacing="20" prefWidth="780" prefHeight="420"
+      style="-fx-padding:20;-fx-background-color:#f5f7fa;">
+
+
+    <VBox spacing="10" prefWidth="270">
+        <Label fx:id="lblTitulo" text="Nuevo cliente"
+               style="-fx-font-size:18;-fx-font-weight:bold;"/>
+
+        <Label text="Código"/>
+        <TextField fx:id="txtCodigo"/>
+
+        <Label text="Nombre"/>
+        <TextField fx:id="txtNombre"/>
+
+        <Label text="Correo"/>
+        <TextField fx:id="txtCorreo" promptText="nombre@dominio.cl"/>
+
+        <!-- Aquí aparecen los mensajes de error o de éxito -->
+        <Label fx:id="lblMensaje" wrapText="true"/>
+
+        <HBox spacing="8">
+            <Button text="Guardar" onAction="#guardar" defaultButton="true"/>
+            <Button text="Limpiar" onAction="#limpiar"/>
+            <Button text="Eliminar" onAction="#eliminar"/>
+        </HBox>
+    </VBox>
+
+    <TableView fx:id="tabla" HBox.hgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCodigo" text="Código" prefWidth="90"/>
+            <TableColumn fx:id="colNombre" text="Nombre" prefWidth="170"/>
+            <TableColumn fx:id="colCorreo" text="Correo" prefWidth="200"/>
+        </columns>
+    </TableView>
+</HBox>

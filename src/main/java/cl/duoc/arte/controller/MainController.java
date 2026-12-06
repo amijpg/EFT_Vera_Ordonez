@@ -16,6 +16,12 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import java.io.IOException;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 public class MainController {
 
@@ -82,7 +88,7 @@ public class MainController {
         lblSuma.setText("Suma de valores: $" + repositorio.getSumaValores());
     }
 
-    // ----------------------------- BOTONES -----------------------------
+    // BOTONES
 
     @FXML
     private void eliminarOrden() {
@@ -115,20 +121,76 @@ public class MainController {
     // Estos tres botones abrirán ventanas nuevas en el paso 5.
     @FXML
     private void nuevaOrden() {
-        lblEstado.setText("La ventana para crear órdenes se agrega en el paso 5.");
+        // Abrimos el formulario vacío (null = no hay orden previa).
+        if (abrirFormulario(null)) {
+            filtrar(txtBuscar.getText());
+            lblEstado.setText("Orden guardada correctamente.");
+        }
     }
 
     @FXML
     private void editarOrden() {
-        lblEstado.setText("La ventana para editar órdenes se agrega en el paso 5.");
+        OrdenDecoracion seleccionada = tabla.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            lblEstado.setText("Seleccione una orden de la tabla para editarla.");
+            return;
+        }
+        if (abrirFormulario(seleccionada)) {
+            filtrar(txtBuscar.getText());
+            lblEstado.setText("Orden " + seleccionada.getCodigo() + " actualizada.");
+        }
+    }
+
+    // Abre la ventana del formulario y espera a que se cierre.
+    // Devuelve true si el usuario guardó (para saber si hay que refrescar la tabla).
+    private boolean abrirFormulario(OrdenDecoracion orden) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/orden-form.fxml"));
+            Parent raiz = loader.load();
+
+            // Le pasamos al formulario el Repository y la orden a editar (o null).
+            OrdenFormController formulario = loader.getController();
+            formulario.iniciar(repositorio, orden);
+
+            Stage ventana = new Stage();
+            ventana.setTitle(orden == null ? "Nueva orden" : "Editar orden " + orden.getCodigo());
+            // MODAL: no deja usar la ventana principal hasta cerrar esta.
+            ventana.initModality(Modality.APPLICATION_MODAL);
+            ventana.setScene(new Scene(raiz));
+            ventana.showAndWait();
+
+            return formulario.isGuardado();
+        } catch (IOException e) {
+            mostrarError("No se pudo abrir la ventana: " + e.getMessage());
+            return false;
+        }
     }
 
     @FXML
     private void abrirClientes() {
-        lblEstado.setText("La ventana de clientes se agrega en el paso 5.");
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/clientes-view.fxml"));
+            Parent raiz = loader.load();
+
+            // Le pasamos el Repository para que ambas ventanas trabajen con los mismos datos.
+            ClientesController ventanaClientes = loader.getController();
+            ventanaClientes.iniciar(repositorio);
+
+            Stage ventana = new Stage();
+            ventana.setTitle("Clientes");
+            ventana.initModality(Modality.APPLICATION_MODAL);
+            ventana.setScene(new Scene(raiz));
+            ventana.showAndWait();
+
+            // Al volver, refrescamos la tabla por si cambió el nombre de algún cliente.
+            filtrar(txtBuscar.getText());
+            lblEstado.setText("Ventana de clientes cerrada.");
+        } catch (IOException e) {
+            mostrarError("No se pudo abrir la ventana de clientes: " + e.getMessage());
+        }
     }
 
-    // ---------------------------- AUXILIAR ----------------------------
+    // AUXILIAR
 
     // Muestra el error en la barra de abajo y en una ventana de aviso.
     private void mostrarError(String mensaje) {

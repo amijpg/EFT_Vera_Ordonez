@@ -111,4 +111,48 @@ public class OrdenRepository {
         }
         return suma;
     }
+
+    // Calcula el próximo código libre: busca el número más alto que existe y le suma 1.
+    // Ejemplo: si el último es MUR-0002, devuelve MUR-0003.
+    public String siguienteCodigoOrden() {
+        int mayor = 0;
+        for (OrdenDecoracion o : ordenes) {
+            // substring(4) corta "MUR-" y deja solo los números ("0002"),
+            // que luego pasamos a entero con Integer.parseInt.
+            int numero = Integer.parseInt(o.getCodigo().substring(4));
+            if (numero > mayor) {
+                mayor = numero;
+            }
+        }
+
+        // El siguiente número es el mayor + 1. Lo pasamos a texto para poder
+        // agregarle los ceros que faltan.
+        String siguiente = String.valueOf(mayor + 1);
+
+        // Mientras el texto tenga menos de 4 caracteres, le ponemos un 0 al inicio.
+        // Así 3 se convierte en "0003" y 12 en "0012".
+        while (siguiente.length() < 4) {
+            siguiente = "0" + siguiente;
+        }
+
+        return "MUR-" + siguiente;
+    }
+
+    // Igual que el de las órdenes, pero para clientes: si el último es ENT-0002, devuelve ENT-0003.
+    public String siguienteCodigoCliente() {
+        int mayor = 0;
+        for (Cliente c : clientes) {
+            // substring(4) corta "ENT-" y deja solo los números.
+            int numero = Integer.parseInt(c.getCodigo().substring(4));
+            if (numero > mayor) {
+                mayor = numero;
+            }
+        }
+        String siguiente = String.valueOf(mayor + 1);
+        // Completamos con ceros a la izquierda hasta tener 4 dígitos.
+        while (siguiente.length() < 4) {
+            siguiente = "0" + siguiente;
+        }
+        return "ENT-" + siguiente;
+    }
 }
