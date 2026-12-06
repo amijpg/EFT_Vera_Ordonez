@@ -1,14 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0" >
+<BorderPane prefHeight="620" prefWidth="1000" styleClass="fondo" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12" fx:controller="cl.duoc.arte.controller.MainController">
+    <top>
+        <VBox>
+            <Label maxWidth="Infinity" styleClass="titulo" text="ArteMuro · Órdenes de decoración" />
+            <HBox spacing="40" styleClass="barra-totales">
+                <Label fx:id="lblTotal" prefHeight="19.0" prefWidth="149.0" styleClass="total" text="Total de solicitudes: 0" />
+                <Label fx:id="lblSuma" prefHeight="19.0" prefWidth="163.0" styleClass="total" text="Suma de valores: $0" />
+            </HBox>
+        </VBox>
+    </top>
 
-</AnchorPane>
+    <center>
+        <VBox spacing="12" styleClass="contenido">
+
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Buscar:"/>
+                <TextField fx:id="txtBuscar" promptText="Código de la orden o nombre del cliente"
+                           HBox.hgrow="ALWAYS"/>
+                <Label text="Estado:"/>
+                <ComboBox fx:id="cmbFiltroEstado" prefWidth="150"/>
+            </HBox>
+
+
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" prefWidth="90" text="Código" />
+                    <TableColumn fx:id="colCliente" prefWidth="170" text="Cliente" />
+                    <TableColumn fx:id="colTipo" prefWidth="80" text="Tipo" />
+                    <TableColumn fx:id="colDescripcion" prefWidth="250" text="Descripción" />
+                    <TableColumn fx:id="colSectores" prefWidth="80" text="Sectores" />
+                    <TableColumn fx:id="colEstado" prefWidth="110" text="Estado" />
+                    <TableColumn fx:id="colValor" prefWidth="110" text="Valor" />
+                </columns>
+            </TableView>
+
+
+            <HBox spacing="10">
+                <Button onAction="#nuevaOrden" text="Nueva orden" />
+                <Button onAction="#editarOrden" text="Editar" />
+                <Button onAction="#eliminarOrden" text="Eliminar" />
+                <Button onAction="#abrirClientes" text="Clientes" />
+            </HBox>
+        </VBox>
+    </center>
+
+
+    <bottom>
+        <Label fx:id="lblEstado" maxWidth="Infinity" styleClass="barra-estado" />
+    </bottom>
+</BorderPane>

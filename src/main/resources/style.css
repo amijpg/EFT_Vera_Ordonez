@@ -1,0 +1,82 @@
+/* Hoja de estilos de ArteMuro. La usan todas las ventanas de la aplicación.
+   Los colores se definen una sola vez en ".root" y luego se reutilizan por nombre. */
+.root {
+    -color-principal: #164b75;   /* azul oscuro: títulos y botones */
+    -color-fondo: #f5f7fa;       /* gris muy claro: fondo de las ventanas */
+    -color-barra: #e3ebf4;       /* celeste suave: barras de totales y de estado */
+    -color-acento: #e07a2f;      /* naranjo: botón al pasar el mouse y fila elegida */
+}
+
+/* Fondo de la ventana principal y de los formularios */
+.fondo {
+    -fx-background-color: -color-fondo;
+}
+.formulario {
+    -fx-background-color: -color-fondo;
+    -fx-padding: 20;
+}
+.contenido {
+    -fx-padding: 20;
+}
+
+/* Título grande de la ventana principal */
+.titulo {
+    -fx-background-color: -color-principal;
+    -fx-text-fill: white;
+    -fx-padding: 18;
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+}
+
+/* Barra de los totales (I4) y barra de mensajes de abajo */
+.barra-totales {
+    -fx-background-color: -color-barra;
+    -fx-padding: 12 20 12 20;
+}
+.total {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+.barra-estado {
+    -fx-background-color: -color-barra;
+    -fx-padding: 12;
+}
+
+/* Títulos de los formularios y mensajes */
+.subtitulo {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-principal;
+}
+.mensaje-error {
+    -fx-text-fill: #b00020;
+}
+.mensaje {
+    -fx-text-fill: #333333;
+}
+
+/* Botones */
+.button {
+    -fx-background-color: -color-principal;
+    -fx-text-fill: white;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+.button:hover {
+    -fx-background-color: -color-acento;
+}
+.button:disabled {
+    -fx-opacity: 0.5;
+}
+
+/* Cuadros de texto: borde de color al escribir en ellos */
+.text-field:focused {
+    -fx-border-color: -color-acento;
+    -fx-border-radius: 3;
+}
+
+/* Fila elegida en las tablas */
+.table-row-cell:filled:selected {
+    -fx-background-color: -color-acento;
+    -fx-text-background-color: white;
+}
