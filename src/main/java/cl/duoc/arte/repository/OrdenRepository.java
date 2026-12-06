@@ -15,7 +15,6 @@ import java.util.List;
 public class OrdenRepository {
 
     // Regla R2: cada cliente puede tener como máximo 5 solicitudes, en cualquier estado.
-    // La dejamos como constante para que, si cambia el número, se cambie en un solo lugar.
     private static final int MAX_ORDENES_POR_CLIENTE = 5;
 
     // Aquí se elige con qué se guardan los datos (MySQL).
@@ -95,6 +94,20 @@ public class OrdenRepository {
         return resultado;
     }
 
+    public List<OrdenDecoracion> buscar(String texto, String estado) {
+        List<OrdenDecoracion> resultado = new ArrayList<>();
+        for (OrdenDecoracion o : buscar(texto)) {
+
+            boolean sinFiltro = estado == null || estado.equals("Todos");
+            if (sinFiltro || o.getEstado().equals(estado)) {
+                resultado.add(o);
+            }
+        }
+        return resultado;
+    }
+
+
+
     //  TOTALES
 
     // Cantidad total de solicitudes registradas.
@@ -125,12 +138,10 @@ public class OrdenRepository {
             }
         }
 
-        // El siguiente número es el mayor + 1. Lo pasamos a texto para poder
-        // agregarle los ceros que faltan.
+        // El siguiente número es el mayor + 1. Lo pasamos a texto para poder agregarle los ceros que faltan.
         String siguiente = String.valueOf(mayor + 1);
 
-        // Mientras el texto tenga menos de 4 caracteres, le ponemos un 0 al inicio.
-        // Así 3 se convierte en "0003" y 12 en "0012".
+        // Mientras el texto tenga menos de 4 caracteres, le ponemos un 0 al inicio. Así 3 se convierte en "0003" y 12 en "0012".
         while (siguiente.length() < 4) {
             siguiente = "0" + siguiente;
         }

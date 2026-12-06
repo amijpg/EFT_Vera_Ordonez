@@ -4,7 +4,7 @@ import cl.duoc.arte.dao.PersistenciaException;
 import cl.duoc.arte.model.OrdenDecoracion;
 import cl.duoc.arte.model.ReglaNegocioException;
 import cl.duoc.arte.repository.OrdenRepository;
-
+import javafx.scene.control.ComboBox;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -27,6 +27,7 @@ public class MainController {
 
     // Estos campos se conectan con los elementos del .fxml por su fx:id (mismo nombre).
     @FXML private TextField txtBuscar;
+    @FXML private ComboBox<String> cmbFiltroEstado;
     @FXML private TableView<OrdenDecoracion> tabla;
     @FXML private TableColumn<OrdenDecoracion, String> colCodigo, colCliente, colTipo, colDescripcion, colEstado;
     @FXML private TableColumn<OrdenDecoracion, Number> colSectores, colValor;
@@ -53,6 +54,10 @@ public class MainController {
         // Pintura y Vinilo lo hacen distinto (polimorfismo).
         colValor.setCellValueFactory(d -> new SimpleIntegerProperty(d.getValue().calcularValor()));
 
+        cmbFiltroEstado.getItems().addAll("Todos", "Pendiente", "En proceso", "Finalizada");
+        cmbFiltroEstado.setValue("Todos");
+        cmbFiltroEstado.setOnAction(e -> filtrar(txtBuscar.getText()));
+
         // Conectamos la tabla con la lista observable.
         tabla.setItems(datos);
 
@@ -74,10 +79,9 @@ public class MainController {
         }
     }
 
-    // Muestra en la tabla solo las órdenes que coinciden con el texto buscado.
-    // Si el buscador está vacío, se muestran todas.
+    // Muestra en la tabla solo las órdenes que coinciden con el texto buscado y con el estado elegido
     private void filtrar(String texto) {
-        datos.setAll(repositorio.buscar(texto));
+        datos.setAll(repositorio.buscar(texto, cmbFiltroEstado.getValue()));
         actualizarTotales();
     }
 

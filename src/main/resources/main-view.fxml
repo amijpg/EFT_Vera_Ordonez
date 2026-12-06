@@ -18,9 +18,12 @@
         <VBox spacing="12" style="-fx-padding:20;">
 
 
-            <HBox alignment="CENTER_LEFT" spacing="10">
-                <Label text="Buscar:" />
-                <TextField fx:id="txtBuscar" promptText="Código de la orden o nombre del cliente" HBox.hgrow="ALWAYS" />
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Buscar:"/>
+                <TextField fx:id="txtBuscar" promptText="Código de la orden o nombre del cliente"
+                           HBox.hgrow="ALWAYS"/>
+                <Label text="Estado:"/>
+                <ComboBox fx:id="cmbFiltroEstado" prefWidth="150"/>
             </HBox>
 
 
