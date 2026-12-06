@@ -160,7 +160,7 @@ public class MainController {
             ventana.setTitle(orden == null ? "Nueva orden" : "Editar orden " + orden.getCodigo());
             // MODAL: no deja usar la ventana principal hasta cerrar esta.
             ventana.initModality(Modality.APPLICATION_MODAL);
-            ventana.setScene(new Scene(raiz));
+            ventana.setScene(crearEscena(raiz));
             ventana.showAndWait();
 
             return formulario.isGuardado();
@@ -183,7 +183,7 @@ public class MainController {
             Stage ventana = new Stage();
             ventana.setTitle("Clientes");
             ventana.initModality(Modality.APPLICATION_MODAL);
-            ventana.setScene(new Scene(raiz));
+            ventana.setScene(crearEscena(raiz));
             ventana.showAndWait();
 
             // Al volver, refrescamos la tabla por si cambió el nombre de algún cliente.
@@ -202,5 +202,12 @@ public class MainController {
         Alert alerta = new Alert(Alert.AlertType.ERROR, mensaje);
         alerta.setHeaderText(null);
         alerta.showAndWait();
+    }
+
+    // Crea la escena de una ventana secundaria y le aplica la misma hoja de estilos.
+    private Scene crearEscena(Parent raiz) {
+        Scene escena = new Scene(raiz);
+        escena.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
+        return escena;
     }
 }

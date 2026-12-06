@@ -12,6 +12,7 @@ public class App extends Application {
     public void start(Stage stage) throws Exception {
         FXMLLoader loader = new FXMLLoader(App.class.getResource("/main-view.fxml"));
         Scene scene = new Scene(loader.load());
+        scene.getStylesheets().add(App.class.getResource("/style.css").toExternalForm());
 
         stage.setTitle("ArteMuro | Órdenes de decoración");
         stage.setScene(scene);

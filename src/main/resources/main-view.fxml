@@ -3,19 +3,19 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="620" prefWidth="1000" style="-fx-background-color:#f5f7fa;" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12" fx:controller="cl.duoc.arte.controller.MainController">
+<BorderPane prefHeight="620" prefWidth="1000" styleClass="fondo" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12" fx:controller="cl.duoc.arte.controller.MainController">
     <top>
         <VBox>
-            <Label maxWidth="Infinity" style="-fx-background-color:#164b75;-fx-text-fill:white;-fx-padding:18;-fx-font-size:21;-fx-font-weight:bold;" text="ArteMuro · Órdenes de decoración" />
-            <HBox spacing="40" style="-fx-padding:12 20 12 20;-fx-background-color:#e3ebf4;">
-                <Label fx:id="lblTotal" prefHeight="19.0" prefWidth="149.0" style="-fx-font-size:15;-fx-font-weight:bold;" text="Total de solicitudes: 0" />
-                <Label fx:id="lblSuma" prefHeight="19.0" prefWidth="163.0" style="-fx-font-size:15;-fx-font-weight:bold;" text="Suma de valores: $0" />
+            <Label maxWidth="Infinity" styleClass="titulo" text="ArteMuro · Órdenes de decoración" />
+            <HBox spacing="40" styleClass="barra-totales">
+                <Label fx:id="lblTotal" prefHeight="19.0" prefWidth="149.0" styleClass="total" text="Total de solicitudes: 0" />
+                <Label fx:id="lblSuma" prefHeight="19.0" prefWidth="163.0" styleClass="total" text="Suma de valores: $0" />
             </HBox>
         </VBox>
     </top>
 
     <center>
-        <VBox spacing="12" style="-fx-padding:20;">
+        <VBox spacing="12" styleClass="contenido">
 
 
             <HBox spacing="10" alignment="CENTER_LEFT">
@@ -51,6 +51,6 @@
 
 
     <bottom>
-        <Label fx:id="lblEstado" maxWidth="Infinity" style="-fx-padding:12;-fx-background-color:#e3ebf4;" text="Listo" />
+        <Label fx:id="lblEstado" maxWidth="Infinity" styleClass="barra-estado" />
     </bottom>
 </BorderPane>
