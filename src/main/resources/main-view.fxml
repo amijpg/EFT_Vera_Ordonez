@@ -41,11 +41,12 @@
 
 
             <HBox spacing="10">
-                <Button onAction="#nuevaOrden" text="Nueva orden" />
-                <Button onAction="#editarOrden" text="Editar" />
-                <Button onAction="#eliminarOrden" text="Eliminar" />
-                <Button onAction="#abrirClientes" text="Clientes" />
+                <Button text="Clientes" onAction="#abrirClientes"/>
+                <Button text="Nueva orden" onAction="#nuevaOrden"/>
+                <Button text="Editar" onAction="#editarOrden"/>
+                <Button text="Eliminar" onAction="#eliminarOrden"/>
             </HBox>
+
         </VBox>
     </center>
 

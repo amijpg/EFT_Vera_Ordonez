@@ -19,7 +19,7 @@ public class Pintura extends OrdenDecoracion {
 
     public void setMetrosCuadrados(int metrosCuadrados) {
         if (metrosCuadrados < 1 || metrosCuadrados > 500) {
-            throw new ReglaNegocioException("Los metros cuadrados deben de ser entre 1 y 500");
+            throw new ReglaNegocioException("Los metros cuadrados deben ser entre 1 y 500");
         } else {
 
             this.metrosCuadrados = metrosCuadrados;
@@ -33,7 +33,7 @@ public class Pintura extends OrdenDecoracion {
 
     public void setSuperficie(String superficie) {
         if (superficie == null || !superficie.equalsIgnoreCase("lisa") && !superficie.equalsIgnoreCase("rugosa")) {
-            throw new ReglaNegocioException("la superficie debe ser o rugosa o lisa");
+            throw new ReglaNegocioException("la superficie debe ser rugosa o lisa");
         } else {
             this.superficie = superficie;
         }

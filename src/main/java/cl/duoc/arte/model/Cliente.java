@@ -5,19 +5,11 @@ public class Cliente {
     private String nombre;
     private String correo;
 
-    // constructores con parametros y sin parametros
-
-    //Cambio: se cambia a set para que se revisen las reglas desde el inicio. Así no se puede crear un cliente con datos malo. Las reglas quedan escritas en un solo lugar
+    // Constructor: usa los set para que las reglas se revisen desde el inicio
     public Cliente(String codigo, String nombre, String correo) throws ReglaNegocioException {
         setCodigo(codigo);
         setNombre(nombre);
         setCorreo(correo);
-    }
-
-    public Cliente() {
-        this.codigo = "no codigo";
-        this.nombre = "no nombre";
-        this.correo = "no correo";
     }
 
     // getters and setters
@@ -59,7 +51,7 @@ public class Cliente {
 
     public void setNombre(String nombre) throws ReglaNegocioException{
         if (nombre == null || nombre.isBlank()){
-            throw new ReglaNegocioException("el nombre del cliente no puede estar vacio");
+            throw new ReglaNegocioException("el nombre del cliente no puede estar vacío");
         }else{
             this.nombre = nombre.trim();
         }
