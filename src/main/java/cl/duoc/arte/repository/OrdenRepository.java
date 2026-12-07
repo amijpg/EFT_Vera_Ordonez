@@ -17,9 +17,13 @@ public class OrdenRepository {
     // Regla R2: cada cliente puede tener como máximo 5 solicitudes, en cualquier estado.
     private static final int MAX_ORDENES_POR_CLIENTE = 5;
 
-    // Aquí se elige con qué se guardan los datos (MySQL).
-    private final ClienteDAO clienteDao = new ClienteMySQLDAO();
-    private final OrdenDAO ordenDao = new OrdenMySQLDAO();
+    private final ClienteDAO clienteDao;
+    private final OrdenDAO ordenDao;
+
+    public OrdenRepository(ClienteDAO clienteDao, OrdenDAO ordenDao) {
+        this.clienteDao = clienteDao;
+        this.ordenDao = ordenDao;
+    }
 
     // Las listas en memoria. Son "tipadas": cada una guarda solo un tipo de objeto.
     private List<Cliente> clientes = new ArrayList<>();

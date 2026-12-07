@@ -1,5 +1,7 @@
 package cl.duoc.arte.controller;
 
+import cl.duoc.arte.dao.ClienteMySQLDAO;
+import cl.duoc.arte.dao.OrdenMySQLDAO;
 import cl.duoc.arte.dao.PersistenciaException;
 import cl.duoc.arte.model.OrdenDecoracion;
 import cl.duoc.arte.model.ReglaNegocioException;
@@ -34,7 +36,8 @@ public class MainController {
     @FXML private Label lblTotal, lblSuma, lblEstado;
 
     // Único contacto con los datos: el Repository.
-    private final OrdenRepository repositorio = new OrdenRepository();
+    private final OrdenRepository repositorio =
+            new OrdenRepository(new ClienteMySQLDAO(), new OrdenMySQLDAO());
 
     // Lista "observable": la tabla se redibuja sola cada vez que esta lista cambia.
     private final ObservableList<OrdenDecoracion> datos = FXCollections.observableArrayList();
